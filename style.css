@@ -1,0 +1,72 @@
+body {
+  margin: 0;
+  font-family: "Noto Serif SC", serif;
+  background-color: #f2f2f2; /* 浅灰背景 */
+  color: #222;
+}
+
+header {
+  text-align: center;
+  padding: 50px 20px;
+}
+
+header h1 {
+  font-size: 3rem;
+  margin-bottom: 10px;
+}
+
+header h2 {
+  font-size: 1rem;
+  color: #666;
+}
+
+.music-section {
+  text-align: center;
+  margin: 40px 0;
+}
+
+.photo-section {
+  text-align: center;
+  margin: 50px 0;
+  position: relative;
+  height: 400px; /* 可以根据照片比例调整 */
+}
+
+.photo-container img {
+  max-width: 80%;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0;
+  border-radius: 8px;
+  transition: opacity 1.5s ease-in-out; /* 淡入淡出效果 */
+}
+
+.photo-container img.active {
+  opacity: 1;
+}
+
+.poem-section {
+  text-align: center;
+  line-height: 2em;
+  margin: 120px 20px;
+  animation: fadeIn 3s ease-in;
+}
+
+.poem-section .poet {
+  margin-top: 20px;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.poem-section .title {
+  margin-top: 60px;
+  font-size: 1rem;
+  letter-spacing: 2px;
+  color: #888;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}

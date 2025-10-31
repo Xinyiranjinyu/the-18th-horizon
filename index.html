@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>The 18th Horizon</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Noto Serif SC", serif;
+      background-color: #f2f2f2;
+      color: #222;
+      text-align: center;
+    }
+
+    header {
+      padding: 50px 20px;
+    }
+
+    header h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+    }
+
+    header h2 {
+      font-size: 1rem;
+      color: #666;
+    }
+
+    .music-section {
+      margin: 20px 0;
+    }
+
+    #play-btn {
+      padding: 10px 20px;
+      font-size: 1rem;
+      cursor: pointer;
+      display: none;
+      margin-top: 10px;
+    }
+
+    .photo-section {
+      position: relative;
+      height: 400px;
+      margin: 40px 0;
+    }
+
+    .photo-container img {
+      max-width: 80%;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      opacity: 0;
+      border-radius: 8px;
+      transition: opacity 1.5s ease-in-out;
+    }
+
+    .poem-section {
+      text-align: center;
+      line-height: 2em;
+      margin: 80px 20px;
+      opacity: 0;
+      transition: opacity 3s ease-in;
+    }
+
+    .poem-section .poet {
+      margin-top: 20px;
+      font-size: 0.9rem;
+      color: #555;
+    }
+
+    .poem-section .title {
+      margin-top: 60px;
+      font-size: 1rem;
+      letter-spacing: 2px;
+      color: #888;
+    }
+  </style>
+</head>
+<body>
+  <!-- 标题 -->
+  <header>
+    <h1>The 18th Horizon</h1>
+    <h2>在我们都还在寻找的路上，十八岁的风轻轻吹过。</h2>
+  </header>
+
+  <!-- 音乐 -->
+  <section class="music-section">
+    <audio id="bg-music">
+      <source src="music/01_song.mp3" type="audio/mp3">
+      您的浏览器不支持音频播放。
+    </audio>
+    <button id="play-btn">点击播放音乐</button>
+  </section>
+
+  <!-- 照片轮播 -->
+  <section class="photo-section">
+    <div class="photo-container" id="photo-container">
+      <img src="photos/01_photo.jpg" alt="Photo 1">
+      <img src="photos/02_photo.jpg" alt="Photo 2">
+      <img src="photos/03_photo.jpg" alt="Photo 3">
+      <img src="photos/04_photo.jpg" alt="Photo 4">
+      <img src="photos/05_photo.jpg" alt="Photo 5">
+      <img src="photos/06_photo.jpg" alt="Photo 6">
+      <img src="photos/07_photo.jpg" alt="Photo 7">
+      <img src="photos/08_photo.jpg" alt="Photo 8">
+      <img src="photos/09_photo.jpg" alt="Photo 9">
+      <img src="photos/10_photo.jpg" alt="Photo 10">
+      <img src="photos/11_photo.jpg" alt="Photo 11">
+      <img src="photos/12_photo.jpg" alt="Photo 12">
+      <img src="photos/13_photo.jpg" alt="Photo 13">
+      <img src="photos/14_photo.jpg" alt="Photo 14">
+      <img src="photos/15_photo.jpg" alt="Photo 15">
+      <img src="photos/16_photo.jpg" alt="Photo 16">
+      <img src="photos/17_photo.jpg" alt="Photo 17">
+      <img src="photos/18_photo.jpg" alt="Photo 18">
+      <img src="photos/19_photo.jpg" alt="Photo 19">
+      <img src="photos/20_photo.jpg" alt="Photo 20">
+    </div>
+  </section>
+
+  <!-- 鲁米诗 -->
+  <section class="poem-section" id="poem-section">
+    <p>你若在找寻灵魂的地，<br>
+       你就是那灵魂。<br>
+       你若在找寻一块面包，<br>
+       你就是那面包。<br>
+       假如你知晓这个秘密，<br>
+       就会清楚，<br>
+       你要找寻的一切，<br>
+       都是你。</p>
+    <p class="poet">—— 鲁米</p>
+    <p class="title">The 18th Horizon</p>
+  </section>
+
+  <script>
+    // 照片轮播
+    const photos = document.querySelectorAll("#photo-container img");
+    let current = 0;
+    const total = photos.length;
+    const intervalTime = 4000; // 每4秒切换
+
+    photos.forEach((img, i) => {
+      img.style.opacity = i === 0 ? 1 : 0;
+    });
+
+    let photoInterval = setInterval(() => {
+      photos[current].style.opacity = 0;
+      current++;
+      if (current >= total) {
+        clearInterval(photoInterval);
+        // 照片播放完，淡入诗
+        document.getElementById("poem-section").style.opacity = 1;
+      } else {
+        photos[current].style.opacity = 1;
+      }
+    }, intervalTime);
+
+    // 音乐播放控制
+    const audio = document.getElementById("bg-music");
+    const playBtn = document.getElementById("play-btn");
+
+    audio.play().catch(() => {
+      playBtn.style.display = "inline-block";
+    });
+
+    playBtn.addEventListener("click", () => {
+      audio.play();
+      playBtn.style.display = "none";
+    });
+  </script>
+</body>
+</html>
